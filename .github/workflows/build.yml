@@ -1,0 +1,72 @@
+name: Build OrangeFox
+on: workflow_dispatch
+
+jobs:
+  build:
+    runs-on: ubuntu-22.04
+    timeout-minutes: 360
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: tree
+
+      - name: Free disk space
+        run: |
+          sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /usr/local/share/boost "$AGENT_TOOLSDIRECTORY"
+          sudo docker image prune -af
+          df -h
+
+      - name: Setup build tools
+        run: |
+          git config --global user.name "Prime-021"
+          git config --global user.email "Prime-021@users.noreply.github.com"
+          git clone https://gitlab.com/OrangeFox/misc/scripts.git
+          cd scripts
+          sudo bash setup/android_build_env.sh
+          sudo curl -sL https://storage.googleapis.com/git-repo-downloads/repo -o /usr/local/bin/repo
+          sudo chmod a+x /usr/local/bin/repo
+
+      - name: Sync OrangeFox source
+        run: |
+          git clone https://gitlab.com/OrangeFox/sync.git
+          cd sync
+          ./orangefox_sync.sh --branch 12.1 --path "$HOME/fox_12.1"
+
+      - name: Add device tree
+        run: |
+          mkdir -p "$HOME/fox_12.1/device/samsung"
+          cp -r tree "$HOME/fox_12.1/device/samsung/a52sxq"
+          cd "$HOME/fox_12.1"
+          python3 - <<'EOF'
+          import json, os, subprocess
+          deps = json.load(open("device/samsung/a52sxq/twrp.dependencies"))
+          for d in deps:
+              path = d["target_path"]
+              if os.path.exists(path):
+                  continue
+              repo = d["repository"]
+              if "/" not in repo:
+                  repo = "TeamWin/" + repo
+              branch = d.get("branch") or d.get("revision") or "android-12.1"
+              subprocess.check_call(["git", "clone", "--depth=1", "-b", branch,
+                                     "https://github.com/" + repo, path])
+          EOF
+
+      - name: Build recovery
+        shell: bash {0}
+        run: |
+          cd "$HOME/fox_12.1"
+          export FOX_BUILD_DEVICE=a52sxq
+          source device/samsung/a52sxq/vendorsetup.sh
+          source build/envsetup.sh
+          lunch twrp_a52sxq-eng || exit 1
+          mka adbd recoveryimage -j$(nproc)
+
+      - name: Upload result
+        uses: actions/upload-artifact@v4
+        with:
+          name: OrangeFox-a52sxq
+          path: |
+            ~/fox_12.1/out/target/product/a52sxq/OrangeFox*
+            ~/fox_12.1/out/target/product/a52sxq/recovery.img
+          if-no-files-found: error

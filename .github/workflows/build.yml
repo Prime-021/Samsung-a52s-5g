@@ -3,8 +3,8 @@ on:
   workflow_dispatch:
     inputs:
       tree:
-        description: "mine / official / official-touch"
-        default: "official-touch"
+        description: "mine / official / official-touch / official-kernel"
+        default: "official-kernel"
 
 jobs:
   build:
@@ -70,8 +70,17 @@ jobs:
           grep -rn "FOX_VERSION" . --exclude-dir=.git || true
           grep -rlI "FOX_VERSION" . --exclude-dir=.git | xargs -r sed -i '/FOX_VERSION/d'
 
+      - name: Use TeamWin kernel files
+        if: ${{ inputs.tree == 'official-kernel' }}
+        run: |
+          D="$HOME/fox_12.1/device/samsung/a52sxq"
+          echo "---- official prebuilt (before)"; ls -l "$D/prebuilt"
+          echo "---- teamwin prebuilt"; ls -l tree/prebuilt
+          cp -f tree/prebuilt/* "$D/prebuilt/"
+          echo "---- official prebuilt (after)"; ls -l "$D/prebuilt"
+
       - name: Add touch modules and maintainer name
-        if: ${{ inputs.tree == 'official-touch' }}
+        if: ${{ startsWith(inputs.tree, 'official-') }}
         run: |
           cd "$HOME/fox_12.1/device/samsung/a52sxq"
           cat >> BoardConfig.mk <<'EOF'

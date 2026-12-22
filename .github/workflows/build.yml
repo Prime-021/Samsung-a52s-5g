@@ -3,8 +3,8 @@ on:
   workflow_dispatch:
     inputs:
       tree:
-        description: "mine / official / official-touch / official-kernel"
-        default: "official-kernel"
+        description: "mine / official / official-touch / official-kernel / official-r11kernel"
+        default: "official-r11kernel"
 
 jobs:
   build:
@@ -70,35 +70,47 @@ jobs:
           grep -rn "FOX_VERSION" . --exclude-dir=.git || true
           grep -rlI "FOX_VERSION" . --exclude-dir=.git | xargs -r sed -i '/FOX_VERSION/d'
 
+      - name: Use R11.1 kernel (touch built in)
+        if: ${{ inputs.tree == 'official-r11kernel' }}
+        run: |
+          D="$HOME/fox_12.1/device/samsung/a52sxq"
+          echo "---- before"; ls -l "$D/prebuilt"
+          gunzip -c tree/Image-r11.1.gz > "$D/prebuilt/Image"
+          echo "---- after"; ls -l "$D/prebuilt"
+          sha256sum "$D/prebuilt/Image"
+          grep -a -o "5\.4\.147-qgki-[0-9a-z-]*" "$D/prebuilt/Image" | head -1
+
       - name: Use TeamWin kernel files
         if: ${{ inputs.tree == 'official-kernel' }}
         run: |
           D="$HOME/fox_12.1/device/samsung/a52sxq"
-          echo "---- official prebuilt (before)"; ls -l "$D/prebuilt"
-          echo "---- teamwin prebuilt"; ls -l tree/prebuilt
           cp -f tree/prebuilt/* "$D/prebuilt/"
-          echo "---- official prebuilt (after)"; ls -l "$D/prebuilt"
+          ls -l "$D/prebuilt"
 
-      - name: Add touch modules and maintainer name
-        if: ${{ startsWith(inputs.tree, 'official-') }}
+      - name: Add touch modules
+        if: ${{ inputs.tree == 'official-touch' || inputs.tree == 'official-kernel' }}
         run: |
           cd "$HOME/fox_12.1/device/samsung/a52sxq"
           cat >> BoardConfig.mk <<'EOF'
 
-          # Samsung touch drivers loaded from the phone's vendor_boot
           TW_LOAD_VENDOR_MODULES := "sec_cmd.ko sec_common_fn.ko sec_secure_touch.ko sec_tclm_v2.ko sec_tsp_dumpkey.ko sec_tsp_log.ko stm_ts.ko"
           TW_LOAD_VENDOR_MODULES_EXCLUDE_GKI := true
           TW_LOAD_VENDOR_BOOT_MODULES := true
           EOF
           sed -i 's/^          //' BoardConfig.mk
+          tail -n 6 BoardConfig.mk
+
+      - name: Add maintainer name
+        if: ${{ startsWith(inputs.tree, 'official-') }}
+        run: |
+          cd "$HOME/fox_12.1/device/samsung/a52sxq"
           cat >> vendorsetup.sh <<'EOF'
 
           export OF_MAINTAINER="Prime ~ @Hyper_lx1"
           export FOX_BUILD_TYPE="Unofficial"
           EOF
           sed -i 's/^          //' vendorsetup.sh
-          echo "---- BoardConfig tail"; tail -n 8 BoardConfig.mk
-          echo "---- vendorsetup"; cat vendorsetup.sh
+          cat vendorsetup.sh
 
       - name: Build recovery
         shell: bash {0}

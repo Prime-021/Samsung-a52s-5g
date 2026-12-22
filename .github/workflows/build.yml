@@ -3,8 +3,8 @@ on:
   workflow_dispatch:
     inputs:
       tree:
-        description: "mine ya official"
-        default: "mine"
+        description: "mine / official / official-touch"
+        default: "official-touch"
 
 jobs:
   build:
@@ -42,10 +42,10 @@ jobs:
           TREE: ${{ inputs.tree }}
         run: |
           mkdir -p "$HOME/fox_12.1/device/samsung"
-          if [ "$TREE" = "official" ]; then
-            git clone --depth=1 -b fox_12.1 https://gitlab.com/OrangeFox/device/a52sxq.git "$HOME/fox_12.1/device/samsung/a52sxq"
-          else
+          if [ "$TREE" = "mine" ]; then
             cp -r tree "$HOME/fox_12.1/device/samsung/a52sxq"
+          else
+            git clone --depth=1 -b fox_12.1 https://gitlab.com/OrangeFox/device/a52sxq.git "$HOME/fox_12.1/device/samsung/a52sxq"
           fi
           cd "$HOME/fox_12.1"
           python3 - <<'EOF'
@@ -64,11 +64,32 @@ jobs:
           EOF
 
       - name: Patch official tree for R12
-        if: ${{ inputs.tree == 'official' }}
+        if: ${{ inputs.tree != 'mine' }}
         run: |
           cd "$HOME/fox_12.1/device/samsung/a52sxq"
           grep -rn "FOX_VERSION" . --exclude-dir=.git || true
           grep -rlI "FOX_VERSION" . --exclude-dir=.git | xargs -r sed -i '/FOX_VERSION/d'
+
+      - name: Add touch modules and maintainer name
+        if: ${{ inputs.tree == 'official-touch' }}
+        run: |
+          cd "$HOME/fox_12.1/device/samsung/a52sxq"
+          cat >> BoardConfig.mk <<'EOF'
+
+          # Samsung touch drivers loaded from the phone's vendor_boot
+          TW_LOAD_VENDOR_MODULES := "sec_cmd.ko sec_common_fn.ko sec_secure_touch.ko sec_tclm_v2.ko sec_tsp_dumpkey.ko sec_tsp_log.ko stm_ts.ko"
+          TW_LOAD_VENDOR_MODULES_EXCLUDE_GKI := true
+          TW_LOAD_VENDOR_BOOT_MODULES := true
+          EOF
+          sed -i 's/^          //' BoardConfig.mk
+          cat >> vendorsetup.sh <<'EOF'
+
+          export OF_MAINTAINER="Prime ~ @Hyper_lx1"
+          export FOX_BUILD_TYPE="Unofficial"
+          EOF
+          sed -i 's/^          //' vendorsetup.sh
+          echo "---- BoardConfig tail"; tail -n 8 BoardConfig.mk
+          echo "---- vendorsetup"; cat vendorsetup.sh
 
       - name: Build recovery
         shell: bash {0}

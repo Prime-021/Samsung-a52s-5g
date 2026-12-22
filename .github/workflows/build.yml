@@ -63,6 +63,13 @@ jobs:
                                      "https://github.com/" + repo, path])
           EOF
 
+      - name: Patch official tree for R12
+        if: ${{ inputs.tree == 'official' }}
+        run: |
+          cd "$HOME/fox_12.1/device/samsung/a52sxq"
+          grep -rn "FOX_VERSION" . --exclude-dir=.git || true
+          grep -rlI "FOX_VERSION" . --exclude-dir=.git | xargs -r sed -i '/FOX_VERSION/d'
+
       - name: Build recovery
         shell: bash {0}
         run: |

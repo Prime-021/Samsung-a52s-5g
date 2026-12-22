@@ -1,12 +1,17 @@
 name: Build OrangeFox
-on: workflow_dispatch
+on:
+  workflow_dispatch:
+    inputs:
+      tree:
+        description: "mine ya official"
+        default: "mine"
 
 jobs:
   build:
     runs-on: ubuntu-22.04
     timeout-minutes: 360
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v6
         with:
           path: tree
 
@@ -33,9 +38,15 @@ jobs:
           ./orangefox_sync.sh --branch 12.1 --path "$HOME/fox_12.1"
 
       - name: Add device tree
+        env:
+          TREE: ${{ inputs.tree }}
         run: |
           mkdir -p "$HOME/fox_12.1/device/samsung"
-          cp -r tree "$HOME/fox_12.1/device/samsung/a52sxq"
+          if [ "$TREE" = "official" ]; then
+            git clone --depth=1 -b fox_12.1 https://gitlab.com/OrangeFox/device/a52sxq.git "$HOME/fox_12.1/device/samsung/a52sxq"
+          else
+            cp -r tree "$HOME/fox_12.1/device/samsung/a52sxq"
+          fi
           cd "$HOME/fox_12.1"
           python3 - <<'EOF'
           import json, os, subprocess
@@ -63,9 +74,9 @@ jobs:
           mka adbd recoveryimage -j$(nproc)
 
       - name: Upload result
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v6
         with:
-          name: OrangeFox-a52sxq
+          name: OrangeFox-a52sxq-${{ inputs.tree }}
           path: |
             ~/fox_12.1/out/target/product/a52sxq/OrangeFox*
             ~/fox_12.1/out/target/product/a52sxq/recovery.img

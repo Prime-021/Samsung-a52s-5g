@@ -117,10 +117,51 @@ jobs:
           cat >> vendorsetup.sh <<'EOF'
 
           export OF_MAINTAINER="Prime ~ @Hyper_lx1"
-          export FOX_BUILD_TYPE="Unofficial"
+          export FOX_BUILD_TYPE="Alpha"
           EOF
           sed -i 's/^          //' vendorsetup.sh
           cat vendorsetup.sh
+
+      - name: Apply custom avatar, default font, and About UI
+        if: ${{ inputs.tree == 'official-full' }}
+        run: |
+          set -e
+          for f in tree/custom/maintainer.png tree/custom/font.xml tree/custom/patch_about_xml.py; do
+            [ -f "$f" ] || { echo "ERROR: Missing $f"; exit 1; }
+          done
+
+          SEARCH_DIRS=""
+          [ -d "$HOME/fox_12.1/bootable/recovery/gui" ] && SEARCH_DIRS="$SEARCH_DIRS $HOME/fox_12.1/bootable/recovery/gui"
+          [ -d "$HOME/fox_12.1/vendor/recovery" ] && SEARCH_DIRS="$SEARCH_DIRS $HOME/fox_12.1/vendor/recovery"
+
+          find_file() {
+            pat="$1"
+            hit="$(find $SEARCH_DIRS -type f -path "*portrait_hdpi*$pat" 2>/dev/null | head -1)"
+            [ -n "$hit" ] || hit="$(find $SEARCH_DIRS -type f -path "*$pat" 2>/dev/null | head -1)"
+            echo "$hit"
+          }
+
+          MAINT_PNG="$(find_file "images/Default/About/maintainer.png")"
+          THEME_FONT="$(find_file "themes/font.xml")"
+          SETTINGS_XML="$(find_file "pages/settings.xml")"
+
+          if [ -z "$MAINT_PNG" ] || [ -z "$THEME_FONT" ] || [ -z "$SETTINGS_XML" ]; then
+            echo "ERROR: Could not locate one or more OrangeFox theme files:"
+            echo "  MAINT_PNG=$MAINT_PNG"
+            echo "  THEME_FONT=$THEME_FONT"
+            echo "  SETTINGS_XML=$SETTINGS_XML"
+            exit 1
+          fi
+
+          cp -f tree/custom/maintainer.png "$MAINT_PNG"
+          cp -f tree/custom/font.xml "$THEME_FONT"
+          python3 tree/custom/patch_about_xml.py "$SETTINGS_XML"
+
+          echo "---- Custom theme applied successfully ----"
+          echo "  Avatar:   $MAINT_PNG"
+          echo "  Font:     $THEME_FONT"
+          echo "  Settings: $SETTINGS_XML"
+          ls -l "$MAINT_PNG" "$THEME_FONT" "$SETTINGS_XML"
 
       - name: Build recovery
         shell: bash {0}

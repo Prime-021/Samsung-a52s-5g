@@ -129,7 +129,7 @@ jobs:
           sed -i 's/^          //' "$D/init.recovery.perf.rc"
           cat "$D/init.recovery.perf.rc"
 
-      - name: Add maintainer name & disable broken torch
+      - name: Add maintainer name, variant, hidden settings, and disable broken torch
         if: ${{ inputs.tree == 'official-full' }}
         run: |
           cd "$HOME/fox_12.1/device/samsung/a52sxq"
@@ -137,7 +137,9 @@ jobs:
 
           export OF_MAINTAINER="Prime ~ @Hyper_lx1"
           export FOX_BUILD_TYPE="Alpha"
+          export FOX_VARIANT="default"
           export OF_FLASHLIGHT_ENABLE=0
+          export FOX_SETTINGS_ROOT_DIRECTORY="/sdcard/.Fox"
           EOF
           sed -i 's/^          //' vendorsetup.sh
           cat vendorsetup.sh
@@ -182,6 +184,35 @@ jobs:
           echo "  Font:     $THEME_FONT"
           echo "  Settings: $SETTINGS_XML"
           ls -l "$MAINT_PNG" "$THEME_FONT" "$SETTINGS_XML"
+
+      - name: Remove red "No official support" console warning
+        if: ${{ inputs.tree == 'official-full' }}
+        run: |
+          cd "$HOME/fox_12.1/bootable/recovery"
+          grep -rn -C 2 "No official support for" . || true
+          python3 - <<'EOF'
+          import pathlib, re
+          root = pathlib.Path(".")
+          for p in list(root.rglob("*.cpp")) + list(root.rglob("*.hpp")) + list(root.rglob("*.h")) + list(root.rglob("*.xml")):
+              try:
+                  txt = p.read_text(encoding="utf-8")
+              except Exception:
+                  continue
+              if "No official support for" not in txt:
+                  continue
+              new = re.sub(r'\[Support\]\s*:\s*No official support for [^"\'<]*', '', txt)
+              new = re.sub(r'No official support for [^"\'<]*', '', new)
+              if new != txt:
+                  p.write_text(new, encoding="utf-8")
+                  print("Patched:", p)
+          EOF
+
+      - name: Inspect screenshot handler in source (read-only)
+        if: ${{ inputs.tree == 'official-full' }}
+        run: |
+          cd "$HOME/fox_12.1/bootable/recovery"
+          echo "---- screenshot references ----"
+          grep -rnE "save_screenshot|SCREENSHOT|screenshot|KEY_VOLUMEDOWN" gui/ minuitwrp/ 2>/dev/null | head -n 60 || true
 
       - name: Build recovery
         shell: bash {0}

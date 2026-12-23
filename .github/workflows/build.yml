@@ -3,8 +3,8 @@ on:
   workflow_dispatch:
     inputs:
       tree:
-        description: "mine / official / official-touch / official-kernel / official-r11kernel"
-        default: "official-r11kernel"
+        description: "mine / official / official-full"
+        default: "official-full"
 
 jobs:
   build:
@@ -70,25 +70,35 @@ jobs:
           grep -rn "FOX_VERSION" . --exclude-dir=.git || true
           grep -rlI "FOX_VERSION" . --exclude-dir=.git | xargs -r sed -i '/FOX_VERSION/d'
 
-      - name: Use R11.1 kernel (touch built in)
-        if: ${{ inputs.tree == 'official-r11kernel' }}
+      - name: Use TeamWin kernel, touch modules and firmware
+        if: ${{ inputs.tree == 'official-full' }}
         run: |
           D="$HOME/fox_12.1/device/samsung/a52sxq"
-          echo "---- before"; ls -l "$D/prebuilt"
-          gunzip -c tree/Image-r11.1.gz > "$D/prebuilt/Image"
-          echo "---- after"; ls -l "$D/prebuilt"
-          sha256sum "$D/prebuilt/Image"
-          grep -a -o "5\.4\.147-qgki-[0-9a-z-]*" "$D/prebuilt/Image" | head -1
-
-      - name: Use TeamWin kernel files
-        if: ${{ inputs.tree == 'official-kernel' }}
-        run: |
-          D="$HOME/fox_12.1/device/samsung/a52sxq"
+          echo "---- kernel files"
           cp -f tree/prebuilt/* "$D/prebuilt/"
           ls -l "$D/prebuilt"
+          echo "---- TeamWin recovery/root layout"
+          find tree/recovery/root -maxdepth 3 | head -60
+          for sub in lib/modules vendor/firmware vendor/lib/modules; do
+            if [ -d "tree/recovery/root/$sub" ]; then
+              mkdir -p "$D/recovery/root/$sub"
+              cp -rf "tree/recovery/root/$sub/." "$D/recovery/root/$sub/"
+              echo "copied $sub"
+            fi
+          done
+          echo "---- checks"
+          ok=1
+          [ -f "$D/recovery/root/lib/modules/stm_ts.ko" ] || { echo "MISSING stm_ts.ko"; ok=0; }
+          [ -f "$D/recovery/root/vendor/firmware/tsp_stm/fts5cu56a_a52sxq.bin" ] || { echo "MISSING touch firmware"; ok=0; }
+          if [ "$ok" = 0 ]; then
+            echo "---- device.mk"; cat tree/device.mk
+            echo "---- all .ko / firmware in tree"; find tree -name "*.ko" -o -path "*firmware*" | head -50
+            exit 1
+          fi
+          ls -l "$D/recovery/root/lib/modules" "$D/recovery/root/vendor/firmware/tsp_stm"
 
-      - name: Add touch modules
-        if: ${{ inputs.tree == 'official-touch' || inputs.tree == 'official-kernel' }}
+      - name: Add touch module flags
+        if: ${{ inputs.tree == 'official-full' }}
         run: |
           cd "$HOME/fox_12.1/device/samsung/a52sxq"
           cat >> BoardConfig.mk <<'EOF'
@@ -101,7 +111,7 @@ jobs:
           tail -n 6 BoardConfig.mk
 
       - name: Add maintainer name
-        if: ${{ startsWith(inputs.tree, 'official-') }}
+        if: ${{ inputs.tree == 'official-full' }}
         run: |
           cd "$HOME/fox_12.1/device/samsung/a52sxq"
           cat >> vendorsetup.sh <<'EOF'

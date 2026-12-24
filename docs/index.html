@@ -1,0 +1,1304 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>OrangeFox Recovery R12.0 — Samsung Galaxy A52s 5G (a52sxq)</title>
+  <meta name="description" content="Download OrangeFox Recovery R12.0 Alpha and vbmeta for Samsung Galaxy A52s 5G (SM-A528B / a52sxq), maintained by Prime (@Hyper_lx1)." />
+  <link rel="icon" type="image/png" href="assets/fox-logo.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    /* ============================================================
+       EXACT RECOVERY FONT — Drop EuclidFlex-Regular.ttf and
+       EuclidFlex-Medium.ttf into assets/fonts/ in your GitHub repo.
+       Until then, Plus Jakarta Sans acts as a clean fallback.
+       ============================================================ */
+    @font-face {
+      font-family: "EuclidFlex";
+      src: url("assets/fonts/EuclidFlex-Regular.ttf") format("truetype");
+      font-weight: 400;
+      font-style: normal;
+      font-display: swap;
+    }
+
+    @font-face {
+      font-family: "EuclidFlex";
+      src: url("assets/fonts/EuclidFlex-Medium.ttf") format("truetype");
+      font-weight: 500 800;
+      font-style: normal;
+      font-display: swap;
+    }
+
+    :root {
+      --font-sans: "EuclidFlex", "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+      --font-mono: "JetBrains Mono", ui-monospace, monospace;
+
+      --bg: #11100f;
+      --bg-nav: rgba(17, 16, 15, 0.84);
+      --text: #f6f0ea;
+      --text-muted: #c2b6ab;
+      --text-subtle: #96897e;
+
+      --accent: #f48c3e;
+      --accent-soft: #ffb072;
+      --accent-ink: #1d1209;
+      --accent-hover: #ff9f58;
+
+      --card-espresso: #362419;
+      --card-espresso-deep: #241811;
+      --card-forest: #17332b;
+      --card-forest-deep: #10241e;
+      --card-slate: #242636;
+      --card-slate-deep: #1a1c28;
+      --card-neutral: #1d1a18;
+      --card-border: rgba(255, 240, 224, 0.08);
+      --card-border-hover: rgba(244, 140, 62, 0.36);
+
+      --pill-bg: #2a2521;
+      --pill-text: #f3ebe2;
+      --badge-green-bg: #1e4b3d;
+      --badge-green-text: #8ce5c5;
+      --badge-orange-bg: #4b2f19;
+      --badge-orange-text: #ffbe8a;
+      --badge-blue-bg: #2d3252;
+      --badge-blue-text: #c6ceff;
+
+      --shadow-card: 0 20px 46px -24px rgba(0, 0, 0, 0.78);
+      --radius-xl: 30px;
+      --radius-md: 16px;
+      --radius-pill: 999px;
+      --max-w: 1080px;
+    }
+
+    html[data-theme="light"] {
+      --bg: #f6f1eb;
+      --bg-nav: rgba(246, 241, 235, 0.88);
+      --text: #1c1815;
+      --text-muted: #584e45;
+      --text-subtle: #786c62;
+
+      --accent: #e06c1c;
+      --accent-soft: #f38c43;
+      --accent-ink: #ffffff;
+      --accent-hover: #c95b12;
+
+      --card-espresso: #f3e1d2;
+      --card-espresso-deep: #e8cfb9;
+      --card-forest: #d6ebe3;
+      --card-forest-deep: #c1dfd4;
+      --card-slate: #dde1f2;
+      --card-slate-deep: #cbd1e9;
+      --card-neutral: #ebe4dc;
+      --card-border: rgba(28, 24, 21, 0.08);
+      --card-border-hover: rgba(224, 108, 28, 0.38);
+
+      --pill-bg: #ffffff;
+      --pill-text: #1c1815;
+      --badge-green-bg: #b8e2d2;
+      --badge-green-text: #0f4b38;
+      --badge-orange-bg: #f8d4b7;
+      --badge-orange-text: #7a3606;
+      --badge-blue-bg: #c7d0f2;
+      --badge-blue-text: #222e66;
+
+      --shadow-card: 0 16px 38px -24px rgba(38, 28, 20, 0.25);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: var(--font-sans);
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+      transition: background-color 0.28s ease, color 0.28s ease;
+    }
+
+    a { color: inherit; text-decoration: none; }
+    button { font-family: inherit; cursor: pointer; border: none; background: none; color: inherit; }
+    img { display: block; max-width: 100%; }
+
+    .container {
+      width: 100%;
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* ============ SCROLL REVEAL ============ */
+    .reveal {
+      opacity: 0;
+      transform: translateY(18px);
+      transition: opacity 0.55s cubic-bezier(0.22, 1, 0.36, 1),
+                  transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .reveal.in {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ============ NAVBAR ============ */
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: var(--bg-nav);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--card-border);
+    }
+
+    .nav-inner {
+      height: 64px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 700;
+      font-size: 1.04rem;
+      letter-spacing: -0.015em;
+    }
+
+    .brand img {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      object-fit: contain;
+    }
+
+    .brand-sub {
+      font-weight: 600;
+      font-size: 0.74rem;
+      color: var(--text-subtle);
+      background: var(--card-neutral);
+      border: 1px solid var(--card-border);
+      padding: 3px 10px;
+      border-radius: var(--radius-pill);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .nav-links a {
+      font-size: 0.88rem;
+      font-weight: 500;
+      color: var(--text-muted);
+      padding: 7px 13px;
+      border-radius: var(--radius-pill);
+      transition: color 0.2s, background-color 0.2s;
+    }
+
+    .nav-links a:hover {
+      color: var(--text);
+      background: var(--card-neutral);
+    }
+
+    .theme-btn {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      background: var(--card-neutral);
+      border: 1px solid var(--card-border);
+      color: var(--text);
+      transition: transform 0.18s ease, border-color 0.2s ease;
+    }
+
+    .theme-btn:hover { transform: scale(1.07); border-color: var(--card-border-hover); }
+
+    /* ============ MAIN ============ */
+    main {
+      padding: 24px 0 64px;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .card {
+      border-radius: var(--radius-xl);
+      border: 1px solid var(--card-border);
+      box-shadow: var(--shadow-card);
+      overflow: hidden;
+      transition: transform 0.22s ease, border-color 0.22s ease;
+    }
+
+    /* ============ HERO ============ */
+    .hero {
+      background: linear-gradient(135deg, var(--card-espresso) 0%, var(--card-espresso-deep) 100%);
+      padding: 46px 42px;
+      display: grid;
+      grid-template-columns: 1.12fr 0.88fr;
+      align-items: center;
+      gap: 34px;
+      position: relative;
+    }
+
+    .hero-copy h1 {
+      font-size: clamp(2.65rem, 5.4vw, 3.9rem);
+      font-weight: 800;
+      line-height: 1.03;
+      letter-spacing: -0.03em;
+    }
+
+    .hero-copy h1 span {
+      display: block;
+      color: var(--accent);
+    }
+
+    .hero-desc {
+      margin-top: 16px;
+      font-size: 1.04rem;
+      color: var(--text-muted);
+      max-width: 46ch;
+    }
+
+    .hero-meta {
+      margin-top: 18px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .meta-chip {
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 5px 12px;
+      border-radius: var(--radius-pill);
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid var(--card-border);
+    }
+
+    html[data-theme="light"] .meta-chip {
+      background: rgba(255, 255, 255, 0.75);
+    }
+
+    .hero-actions {
+      margin-top: 26px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      font-weight: 600;
+      font-size: 0.94rem;
+      padding: 13px 22px;
+      border-radius: var(--radius-pill);
+      transition: transform 0.16s cubic-bezier(0.34, 1.56, 0.64, 1), background-color 0.2s ease, border-color 0.2s ease;
+    }
+
+    .btn:active { transform: scale(0.96); }
+
+    .btn-primary { background: var(--accent); color: var(--accent-ink); }
+    .btn-primary:hover { background: var(--accent-hover); transform: translateY(-2px); }
+
+    .btn-secondary {
+      background: var(--pill-bg);
+      color: var(--pill-text);
+      border: 1px solid var(--card-border);
+    }
+    .btn-secondary:hover { border-color: var(--card-border-hover); transform: translateY(-2px); }
+
+    /* Hero Real Phone Screenshot */
+    .hero-visual {
+      position: relative;
+      display: grid;
+      place-items: center;
+      min-height: 360px;
+    }
+
+    .blob-orange {
+      position: absolute;
+      width: 270px;
+      height: 270px;
+      border-radius: 46% 54% 58% 42% / 44% 48% 52% 56%;
+      background: #f48c3e;
+      opacity: 0.92;
+      animation: floatBlob 7s ease-in-out infinite;
+    }
+
+    @keyframes floatBlob {
+      0%, 100% { transform: rotate(-10deg) scale(1); }
+      50% { transform: rotate(-2deg) scale(1.04); }
+    }
+
+    .shape-flower {
+      position: absolute;
+      top: 14px;
+      left: 20px;
+      width: 48px;
+      height: 48px;
+      color: #a993f2;
+      animation: spinSlow 24s linear infinite;
+    }
+
+    @keyframes spinSlow {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    .shape-star {
+      position: absolute;
+      top: 10px;
+      right: 16px;
+      width: 44px;
+      height: 44px;
+      color: #f4d35e;
+      animation: pulseStar 4s ease-in-out infinite;
+    }
+
+    @keyframes pulseStar {
+      0%, 100% { transform: rotate(10deg) scale(1); }
+      50% { transform: rotate(22deg) scale(1.1); }
+    }
+
+    .hero-phone {
+      position: relative;
+      width: 176px;
+      background: #0b0a09;
+      border-radius: 30px;
+      padding: 7px;
+      border: 2.5px solid rgba(255, 255, 255, 0.2);
+      box-shadow: 0 28px 54px rgba(0, 0, 0, 0.58);
+      transform: rotate(6deg);
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .hero-phone:hover { transform: rotate(1deg) translateY(-4px); }
+
+    .hero-phone img {
+      width: 100%;
+      border-radius: 23px;
+      aspect-ratio: 461 / 1024;
+      object-fit: cover;
+    }
+
+    /* ============ SECTION HEADER ============ */
+    .section-head {
+      padding: 8px 4px 0;
+    }
+
+    .section-head h2 {
+      font-size: clamp(1.5rem, 2.8vw, 1.95rem);
+      font-weight: 800;
+      letter-spacing: -0.025em;
+    }
+
+    .section-head p {
+      font-size: 0.94rem;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    /* ============ DOWNLOAD CARDS ============ */
+    .downloads-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 18px;
+    }
+
+    .dl-card {
+      padding: 28px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .dl-card.primary { background: linear-gradient(155deg, var(--card-espresso), var(--card-espresso-deep)); }
+    .dl-card.vbmeta { background: linear-gradient(155deg, var(--card-forest), var(--card-forest-deep)); }
+    .dl-card:hover { border-color: var(--card-border-hover); transform: translateY(-3px); }
+
+    .dl-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .icon-badge {
+      width: 50px;
+      height: 50px;
+      border-radius: 16px;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+
+    .icon-badge.orange { background: #f48c3e; color: #21140b; }
+    .icon-badge.green { background: #5fd3ac; color: #0b241b; }
+    .icon-badge.blue { background: #b7a4f7; color: #19132c; }
+
+    .tag {
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      padding: 5px 11px;
+      border-radius: var(--radius-pill);
+    }
+
+    .tag.orange { background: var(--badge-orange-bg); color: var(--badge-orange-text); }
+    .tag.green { background: var(--badge-green-bg); color: var(--badge-green-text); }
+
+    .dl-card h3 { font-size: 1.32rem; font-weight: 700; letter-spacing: -0.015em; }
+    .dl-card p { font-size: 0.92rem; color: var(--text-muted); }
+
+    .dl-specs {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+    }
+
+    .spec {
+      background: rgba(0, 0, 0, 0.2);
+      border: 1px solid var(--card-border);
+      border-radius: 12px;
+      padding: 8px 11px;
+    }
+    html[data-theme="light"] .spec { background: rgba(255, 255, 255, 0.58); }
+
+    .spec-label {
+      font-size: 0.68rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-subtle);
+    }
+
+    .spec-val {
+      font-size: 0.82rem;
+      font-weight: 600;
+      margin-top: 2px;
+      font-family: var(--font-mono);
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .hash-box {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: rgba(0, 0, 0, 0.24);
+      border: 1px solid var(--card-border);
+      border-radius: 12px;
+      padding: 9px 12px;
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      color: var(--text-muted);
+    }
+    html[data-theme="light"] .hash-box { background: rgba(255, 255, 255, 0.68); }
+    .hash-box span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+    .copy-btn {
+      font-size: 0.72rem;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 8px;
+      background: rgba(255, 255, 255, 0.1);
+      color: var(--text);
+      flex-shrink: 0;
+      transition: background-color 0.18s;
+    }
+    html[data-theme="light"] .copy-btn { background: rgba(28, 24, 21, 0.08); }
+    .copy-btn:hover { background: rgba(244, 140, 62, 0.28); }
+
+    .dl-actions { margin-top: auto; display: flex; gap: 10px; }
+
+    /* ============ FEATURES GRID ============ */
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 18px;
+    }
+
+    .feature-card {
+      padding: 28px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .feature-card.espresso { background: linear-gradient(155deg, var(--card-espresso), var(--card-espresso-deep)); }
+    .feature-card.slate { background: linear-gradient(155deg, var(--card-slate), var(--card-slate-deep)); }
+    .feature-card.forest { background: linear-gradient(155deg, var(--card-forest), var(--card-forest-deep)); }
+    .feature-card:hover { transform: translateY(-3px); border-color: var(--card-border-hover); }
+
+    .feature-card h3 { font-size: 1.24rem; font-weight: 700; letter-spacing: -0.015em; }
+    .feature-card p { font-size: 0.92rem; color: var(--text-muted); }
+
+    /* ============ R12.0 REAL SCREENSHOT SHOWCASE ============ */
+    .showcase {
+      background: var(--card-neutral);
+      padding: 40px 38px;
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      align-items: center;
+      gap: 36px;
+    }
+
+    .showcase-copy h2 {
+      font-size: clamp(1.8rem, 3.2vw, 2.35rem);
+      font-weight: 800;
+      letter-spacing: -0.025em;
+    }
+
+    .showcase-copy p {
+      margin-top: 10px;
+      font-size: 0.96rem;
+      color: var(--text-muted);
+      max-width: 44ch;
+    }
+
+    .mode-switch {
+      margin-top: 22px;
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+      max-width: 360px;
+    }
+
+    .mode-btn {
+      padding: 10px 14px;
+      border-radius: var(--radius-pill);
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid var(--card-border);
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      transition: all 0.2s ease;
+    }
+
+    html[data-theme="light"] .mode-btn { background: rgba(255, 255, 255, 0.6); }
+
+    .mode-btn.active {
+      background: var(--accent-soft);
+      color: #1f140b;
+      border-color: transparent;
+    }
+
+    .preview-tabs {
+      margin-top: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      max-width: 360px;
+    }
+
+    .preview-tab {
+      width: 100%;
+      padding: 12px 16px;
+      border-radius: 14px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid var(--card-border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.92rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      transition: all 0.18s ease;
+    }
+
+    html[data-theme="light"] .preview-tab { background: rgba(255, 255, 255, 0.55); }
+    .preview-tab:hover { border-color: var(--card-border-hover); color: var(--text); }
+
+    .preview-tab.active {
+      background: var(--card-espresso);
+      border-color: rgba(244, 140, 62, 0.4);
+      color: var(--text);
+    }
+
+    html[data-theme="light"] .preview-tab.active { background: #f0d7c3; }
+
+    .preview-note {
+      margin-top: 10px;
+      font-size: 0.78rem;
+      color: var(--text-subtle);
+      min-height: 1.2em;
+    }
+
+    .showcase-phone-wrap {
+      display: grid;
+      place-items: center;
+      position: relative;
+      min-height: 430px;
+    }
+
+    .showcase-blob {
+      position: absolute;
+      width: 280px;
+      height: 280px;
+      border-radius: 50%;
+      background: var(--card-slate);
+      opacity: 0.95;
+    }
+
+    .shot-phone {
+      position: relative;
+      width: 196px;
+      background: #0b0a09;
+      border-radius: 30px;
+      padding: 7px;
+      border: 2.5px solid rgba(255, 255, 255, 0.16);
+      box-shadow: 0 26px 52px rgba(0, 0, 0, 0.5);
+    }
+
+    .shot-phone img {
+      width: 100%;
+      border-radius: 23px;
+      aspect-ratio: 461 / 1024;
+      object-fit: cover;
+      transition: opacity 0.22s ease, transform 0.25s ease;
+    }
+
+    .shot-phone img.switching {
+      opacity: 0.15;
+      transform: scale(0.98);
+    }
+
+    /* ============ INSTALL GUIDE ============ */
+    .install-card {
+      background: var(--card-neutral);
+      padding: 32px;
+    }
+
+    .install-card h2 { font-size: 1.55rem; font-weight: 800; letter-spacing: -0.02em; }
+    .install-card > p { margin-top: 6px; font-size: 0.92rem; color: var(--text-muted); }
+
+    .steps-grid {
+      margin-top: 22px;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+    }
+
+    .step-item {
+      background: rgba(0, 0, 0, 0.16);
+      border: 1px solid var(--card-border);
+      border-radius: var(--radius-md);
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    html[data-theme="light"] .step-item { background: rgba(255, 255, 255, 0.65); }
+
+    .step-num {
+      width: 28px;
+      height: 28px;
+      border-radius: 9px;
+      background: var(--badge-orange-bg);
+      color: var(--badge-orange-text);
+      font-weight: 700;
+      font-size: 0.82rem;
+      display: grid;
+      place-items: center;
+    }
+
+    .step-item h4 { font-size: 0.98rem; font-weight: 700; }
+    .step-item p { font-size: 0.84rem; color: var(--text-muted); }
+
+    .code-inline {
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      padding: 2px 6px;
+      border-radius: 6px;
+      background: rgba(128, 128, 128, 0.18);
+    }
+
+    /* ============ FOOTER & CREDITS ============ */
+    .credits-card {
+      background: var(--card-neutral);
+      padding: 28px 32px;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .maintainer-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+      flex-wrap: wrap;
+    }
+
+    .maintainer-info { display: flex; align-items: center; gap: 14px; }
+
+    .maintainer-avatar {
+      width: 56px;
+      height: 56px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 2px solid rgba(244, 140, 62, 0.45);
+      background: #000;
+    }
+
+    .maintainer-name { font-size: 1.06rem; font-weight: 700; }
+    .maintainer-role { font-size: 0.82rem; color: var(--text-muted); }
+
+    .credits-divider { height: 1px; background: var(--card-border); }
+
+    .credits-list {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px 20px;
+      font-size: 0.82rem;
+      color: var(--text-subtle);
+    }
+    .credits-list strong { color: var(--text-muted); font-weight: 600; }
+
+    /* ============ TOAST ============ */
+    .toast {
+      position: fixed;
+      bottom: 22px;
+      left: 50%;
+      transform: translateX(-50%) translateY(18px);
+      background: #23201d;
+      color: #f5f0eb;
+      border: 1px solid rgba(244, 140, 62, 0.45);
+      padding: 10px 18px;
+      border-radius: var(--radius-pill);
+      font-size: 0.84rem;
+      font-weight: 600;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+      z-index: 100;
+    }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+    /* ============ RESPONSIVE ============ */
+    @media (max-width: 860px) {
+      .hero, .showcase {
+        grid-template-columns: 1fr;
+        padding: 32px 24px;
+        text-align: center;
+      }
+      .hero-desc, .showcase-copy p { margin-left: auto; margin-right: auto; }
+      .hero-meta, .hero-actions { justify-content: center; }
+      .mode-switch, .preview-tabs { margin-left: auto; margin-right: auto; }
+      .downloads-grid, .features-grid, .steps-grid { grid-template-columns: 1fr; }
+      .nav-links { display: none; }
+      .preview-note { text-align: center; }
+    }
+
+    @media (max-width: 480px) {
+      .container { padding: 0 14px; }
+      .hero { padding: 26px 18px; }
+      .dl-card, .feature-card, .install-card, .credits-card { padding: 22px 18px; }
+      .dl-specs { grid-template-columns: 1fr; }
+      .brand-sub { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a class="brand" href="#top">
+        <img src="assets/fox-logo.png" alt="OrangeFox logo" />
+        <span>OrangeFox</span>
+        <span class="brand-sub">a52sxq</span>
+      </a>
+
+      <nav class="nav-links" aria-label="Primary">
+        <a href="#downloads">Download</a>
+        <a href="#features">Features</a>
+        <a href="#r12">R12.0</a>
+        <a href="#install">Install</a>
+        <a href="#credits">Credits</a>
+      </nav>
+
+      <button class="theme-btn" id="themeToggle" type="button" aria-label="Toggle Light/Dark Theme" title="Toggle theme">
+        <svg id="themeIcon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="4"/>
+          <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <main id="top" class="container">
+    <!-- ============ HERO ============ -->
+    <section class="card hero reveal in">
+      <div class="hero-copy">
+        <h1>OrangeFox<span>Recovery</span></h1>
+        <p class="hero-desc">
+          Custom recovery for <strong>Samsung Galaxy A52s 5G</strong> (SM-A528B / a52sxq). Flash ROMs, manage backups, and stay in full control of your device.
+        </p>
+
+        <div class="hero-meta">
+          <span class="meta-chip" id="heroVersion">R12.0 Alpha</span>
+          <span class="meta-chip">SM-A528B · a52sxq</span>
+          <span class="meta-chip">Euclid Flex Default</span>
+        </div>
+
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#downloads">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 3v12m0 0l-4-4m4 4l4-4M4 17v2a2 2 0 002 2h12a2 2 0 002-2v-2"/>
+            </svg>
+            Download
+          </a>
+          <a class="btn btn-secondary" href="#install">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M4 19.5A2.5 2.5 0 016.5 17H20"/>
+              <path d="M6.5 2H20v20H6.5A2.5 2.5 0 014 19.5v-15A2.5 2.5 0 016.5 2z"/>
+            </svg>
+            Install Guide
+          </a>
+        </div>
+      </div>
+
+      <div class="hero-visual">
+        <div class="blob-orange"></div>
+        <svg class="shape-flower" viewBox="0 0 48 48" fill="currentColor" aria-hidden="true">
+          <circle cx="24" cy="11" r="8"/><circle cx="24" cy="37" r="8"/>
+          <circle cx="11" cy="24" r="8"/><circle cx="37" cy="24" r="8"/>
+          <circle cx="15" cy="15" r="7"/><circle cx="33" cy="15" r="7"/>
+          <circle cx="15" cy="33" r="7"/><circle cx="33" cy="33" r="7"/>
+        </svg>
+        <svg class="shape-star" viewBox="0 0 48 48" fill="currentColor" aria-hidden="true">
+          <path d="M24 2l5.2 14.8L44 22l-14.8 5.2L24 42l-5.2-14.8L4 22l14.8-5.2L24 2z"/>
+        </svg>
+        <div class="hero-phone">
+          <img src="assets/shots/backups-light.webp" alt="OrangeFox Recovery R12.0 interface" />
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ DOWNLOADS ============ -->
+    <div id="downloads" class="section-head reveal">
+      <h2>Downloads</h2>
+      <p>Latest files for Samsung Galaxy A52s 5G (SM-A528B / a52sxq)</p>
+    </div>
+
+    <section class="downloads-grid reveal">
+      <article class="card dl-card primary">
+        <div class="dl-top">
+          <div class="icon-badge orange" aria-hidden="true">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 3v12m0 0l-4-4m4 4l4-4M4 17v2a2 2 0 002 2h12a2 2 0 002-2v-2"/>
+            </svg>
+          </div>
+          <span class="tag orange">Recovery</span>
+        </div>
+
+        <div>
+          <h3 id="recTitle">OrangeFox R12.0 Alpha</h3>
+          <p>Clean R12.0 Alpha build for a52sxq with working touch across ROM kernels, Euclid Flex defaults, and refreshed About / Team UI.</p>
+        </div>
+
+        <div class="dl-specs">
+          <div class="spec">
+            <div class="spec-label">File</div>
+            <div class="spec-val" id="recFile">recovery.tar</div>
+          </div>
+          <div class="spec">
+            <div class="spec-label">Updated</div>
+            <div class="spec-val" id="recDate">Dec 23, 2026</div>
+          </div>
+        </div>
+
+        <div class="hash-box">
+          <span id="recHash">SHA-256: update-after-release</span>
+          <button class="copy-btn" type="button" data-copy-target="recHash">Copy</button>
+        </div>
+
+        <div class="dl-actions">
+          <a class="btn btn-primary" id="recDownloadBtn" href="#" target="_blank" rel="noopener">
+            Download Recovery
+          </a>
+        </div>
+      </article>
+
+      <article class="card dl-card vbmeta">
+        <div class="dl-top">
+          <div class="icon-badge green" aria-hidden="true">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+              <path d="M9 12l2 2 4-4"/>
+            </svg>
+          </div>
+          <span class="tag green">Required</span>
+        </div>
+
+        <div>
+          <h3 id="vbTitle">Patched vbmeta</h3>
+          <p>AVB-disabled vbmeta image for Odin flashing on Samsung Galaxy A52s 5G so custom recovery boots cleanly without verification errors.</p>
+        </div>
+
+        <div class="dl-specs">
+          <div class="spec">
+            <div class="spec-label">File</div>
+            <div class="spec-val" id="vbFile">vbmeta.tar</div>
+          </div>
+          <div class="spec">
+            <div class="spec-label">Tool</div>
+            <div class="spec-val">Odin · USERDATA/AP</div>
+          </div>
+        </div>
+
+        <div class="hash-box">
+          <span id="vbHash">SHA-256: update-after-release</span>
+          <button class="copy-btn" type="button" data-copy-target="vbHash">Copy</button>
+        </div>
+
+        <div class="dl-actions">
+          <a class="btn btn-primary" id="vbDownloadBtn" href="#" target="_blank" rel="noopener">
+            Download vbmeta
+          </a>
+        </div>
+      </article>
+    </section>
+
+    <!-- ============ FEATURES ============ -->
+    <div id="features" class="section-head reveal">
+      <h2>Features</h2>
+      <p>Built for reliable everyday recovery use on SM-A528B</p>
+    </div>
+
+    <section class="features-grid reveal">
+      <article class="card feature-card espresso">
+        <div class="icon-badge orange" aria-hidden="true">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/>
+          </svg>
+        </div>
+        <h3>Flashing and Maintenance</h3>
+        <p>Flash ROMs, kernels, modules, and recovery packages with built-in tools for quick recovery and clean daily maintenance.</p>
+      </article>
+
+      <article class="card feature-card slate">
+        <div class="icon-badge blue" aria-hidden="true">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="4" width="18" height="4" rx="1"/>
+            <path d="M5 8v10a2 2 0 002 2h10a2 2 0 002-2V8"/>
+            <path d="M10 12h4"/>
+          </svg>
+        </div>
+        <h3>Backup and File Tools</h3>
+        <p>Browse storage, move files, extract archives, and create reliable backups inside a fast, touch-friendly file manager.</p>
+      </article>
+
+      <article class="card feature-card forest">
+        <div class="icon-badge green" aria-hidden="true">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+            <path d="M9 12l2 2 4-4"/>
+          </svg>
+        </div>
+        <h3>Security and Decryption</h3>
+        <p>Auto lock-type detection with FBE decryption support on compatible ROMs so your storage stays accessible when you need it.</p>
+      </article>
+
+      <article class="card feature-card slate">
+        <div class="icon-badge blue" aria-hidden="true">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 16V8a2 2 0 00-1-1.73l-7-4a2 2 0 00-2 0l-7 4A2 2 0 003 8v8a2 2 0 001 1.73l7 4a2 2 0 002 0l7-4A2 2 0 0021 16z"/>
+            <polyline points="3.27 6.96 12 12.01 20.73 6.96"/>
+            <line x1="12" y1="22.08" x2="12" y2="12"/>
+          </svg>
+        </div>
+        <h3>Root and Addons</h3>
+        <p>Manage Magisk, APatch, and KernelSU packages smoothly with built-in OrangeFox utilities without leaving recovery.</p>
+      </article>
+
+      <article class="card feature-card forest">
+        <div class="icon-badge green" aria-hidden="true">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="23 4 23 10 17 10"/>
+            <polyline points="1 20 1 14 7 14"/>
+            <path d="M3.51 9a9 9 0 0114.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0020.49 15"/>
+          </svg>
+        </div>
+        <h3>OTA and Update Survival</h3>
+        <p>Works with standard OpenRecoveryScript ROM updates so dirty-flash OTAs run smoothly right after unlocking storage.</p>
+      </article>
+
+      <article class="card feature-card espresso">
+        <div class="icon-badge orange" aria-hidden="true">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M18 11V6a2 2 0 00-4 0v5"/>
+            <path d="M14 10V4a2 2 0 00-4 0v6"/>
+            <path d="M10 10.5V6a2 2 0 00-4 0v8"/>
+            <path d="M18 8a2 2 0 014 0v6a8 8 0 01-8 8h-2a8 8 0 01-6.5-3.3L3.7 15.8a2 2 0 013.2-2.4L8 14.8"/>
+          </svg>
+        </div>
+        <h3>Independent Touchscreen</h3>
+        <p>Touchscreen runs independently from your installed ROM kernel, keeping recovery reliable whenever you switch ROMs or kernels.</p>
+      </article>
+    </section>
+
+    <!-- ============ R12.0 REAL SCREENSHOT SHOWCASE ============ -->
+    <section id="r12" class="card showcase reveal">
+      <div class="showcase-copy">
+        <h2>What's new in R12.0</h2>
+        <p>Real screenshots of the refreshed Material Expressive interface with crisp SVG icons, gesture navigation, and Light / Dark themes.</p>
+
+        <div class="mode-switch" role="group" aria-label="Preview Theme">
+          <button class="mode-btn" type="button" data-preview-mode="light">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2"/></svg>
+            Light
+          </button>
+          <button class="mode-btn active" type="button" data-preview-mode="dark">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"/></svg>
+            Dark
+          </button>
+        </div>
+
+        <div class="preview-tabs" role="tablist" aria-label="Recovery Screens">
+          <button class="preview-tab active" type="button" data-screen="files">
+            <span>Files</span><span>&#10003;</span>
+          </button>
+          <button class="preview-tab" type="button" data-screen="backups">
+            <span>Backups</span><span>&rsaquo;</span>
+          </button>
+          <button class="preview-tab" type="button" data-screen="wipe">
+            <span>Wipe</span><span>&rsaquo;</span>
+          </button>
+          <button class="preview-tab" type="button" data-screen="menu">
+            <span>Menu</span><span>&rsaquo;</span>
+          </button>
+        </div>
+        <div class="preview-note" id="previewNote"></div>
+      </div>
+
+      <div class="showcase-phone-wrap">
+        <div class="showcase-blob"></div>
+        <div class="shot-phone">
+          <img id="previewImg" src="assets/shots/files-dark.webp" alt="OrangeFox Files screen" />
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ INSTALL GUIDE ============ -->
+    <section id="install" class="card install-card reveal">
+      <h2>Quick Install Guide</h2>
+      <p>Keep a backup of your current working recovery image before flashing.</p>
+
+      <div class="steps-grid">
+        <div class="step-item">
+          <span class="step-num">1</span>
+          <h4>Download Both Files</h4>
+          <p>Grab <span class="code-inline">recovery.tar</span> and <span class="code-inline">vbmeta.tar</span> from the Downloads section above.</p>
+        </div>
+        <div class="step-item">
+          <span class="step-num">2</span>
+          <h4>Flash in Odin</h4>
+          <p>Enter Download Mode, load recovery in <span class="code-inline">AP</span>, vbmeta in <span class="code-inline">USERDATA</span> (if separate), and disable Auto Reboot.</p>
+        </div>
+        <div class="step-item">
+          <span class="step-num">3</span>
+          <h4>Boot to Recovery</h4>
+          <p>Hold <strong>Vol Down + Power</strong> to exit Download Mode, then switch to <strong>Vol Up + Power</strong> until OrangeFox boots.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ CREDITS & FOOTER ============ -->
+    <footer id="credits" class="card credits-card reveal">
+      <div class="maintainer-row">
+        <div class="maintainer-info">
+          <img class="maintainer-avatar" src="assets/maintainer.png" alt="Prime avatar" />
+          <div>
+            <div class="maintainer-name">Prime ~ @Hyper_lx1</div>
+            <div class="maintainer-role">Device Maintainer · Samsung Galaxy A52s 5G (a52sxq)</div>
+          </div>
+        </div>
+        <span class="tag orange">R12.0 Alpha</span>
+      </div>
+
+      <div class="credits-divider"></div>
+
+      <div class="credits-list">
+        <span><strong>Credits:</strong> OrangeFox Team (MrYacha, fordownloads, DarthJabba9) · TWRP Team · TeamWin a52sxq contributors</span>
+        <span>Built for Galaxy A52s 5G community</span>
+      </div>
+    </footer>
+  </main>
+
+  <div class="toast" id="toast" role="status" aria-live="polite">Copied!</div>
+
+  <script>
+    /* ============================================================
+       EASY CONFIG — Update these links after uploading to Releases
+       ============================================================ */
+    const CONFIG = {
+      version: "R12.0 Alpha",
+      updated: "Dec 24, 2026",
+      recovery: {
+        title: "OrangeFox R12.0 Alpha",
+        file: "OrangeFox-R12.0-Alpha-a52sxq.img.tar",
+        url: "https://github.com/Prime-021/Samsung-a52s-5g/releases/download/R12.0-Alpha/OrangeFox-R12.0-Alpha-a52sxq.img.tar",
+        sha256: "SHA-256: 5fa4488f0f05fc4a331b3126fa1ad51bcbe0d12e4d7aa5f4d019ca7ff592a98d"
+      },
+      vbmeta: {
+        title: "Patched vbmeta",
+        file: "A52SXQ_patched_vbmeta.tar",
+        url: "https://github.com/Prime-021/Samsung-a52s-5g/releases/download/R12.0-Alpha/A52SXQ_patched_vbmeta.tar",
+        sha256: "SHA-256: ec5080cb9a388fdd5f70bf60773c91638dbcb91900e90fb87e928bae1d6ca059"
+      }
+    };
+
+    document.getElementById("heroVersion").textContent = CONFIG.version;
+    document.getElementById("recTitle").textContent = CONFIG.recovery.title;
+    document.getElementById("recFile").textContent = CONFIG.recovery.file;
+    document.getElementById("recDate").textContent = CONFIG.updated;
+    document.getElementById("recHash").textContent = CONFIG.recovery.sha256;
+    document.getElementById("recDownloadBtn").href = CONFIG.recovery.url;
+
+    document.getElementById("vbTitle").textContent = CONFIG.vbmeta.title;
+    document.getElementById("vbFile").textContent = CONFIG.vbmeta.file;
+    document.getElementById("vbHash").textContent = CONFIG.vbmeta.sha256;
+    document.getElementById("vbDownloadBtn").href = CONFIG.vbmeta.url;
+
+    // Global Dark/Light Theme Toggle
+    const htmlEl = document.documentElement;
+    const themeToggle = document.getElementById("themeToggle");
+    const themeIcon = document.getElementById("themeIcon");
+
+    function renderThemeIcon(mode) {
+      themeIcon.innerHTML = mode === "light"
+        ? '<path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"/>'
+        : '<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>';
+    }
+
+    const savedTheme = localStorage.getItem("ofox-theme") || "dark";
+    htmlEl.setAttribute("data-theme", savedTheme);
+    renderThemeIcon(savedTheme);
+
+    themeToggle.addEventListener("click", () => {
+      const next = htmlEl.getAttribute("data-theme") === "dark" ? "light" : "dark";
+      htmlEl.setAttribute("data-theme", next);
+      localStorage.setItem("ofox-theme", next);
+      renderThemeIcon(next);
+    });
+
+    // Toast & SHA-256 Copy
+    const toast = document.getElementById("toast");
+    let toastTimer;
+    function showToast(msg) {
+      toast.textContent = msg;
+      toast.classList.add("show");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toast.classList.remove("show"), 1800);
+    }
+
+    document.querySelectorAll("[data-copy-target]").forEach((btn) => {
+      btn.addEventListener("click", async () => {
+        const text = document.getElementById(btn.dataset.copyTarget).textContent.replace(/^SHA-256:\s*/i, "");
+        try {
+          await navigator.clipboard.writeText(text);
+          showToast("Copied SHA-256");
+        } catch {
+          showToast("Select & copy manually");
+        }
+      });
+    });
+
+    // Interactive R12.0 Real Screenshot Showcase
+    const SHOTS = {
+      files:   { light: "assets/shots/files-light.webp",   dark: "assets/shots/files-dark.webp" },
+      backups: { light: "assets/shots/backups-light.webp", dark: null },
+      wipe:    { light: "assets/shots/wipe-light.webp",    dark: "assets/shots/wipe-dark.webp" },
+      menu:    { light: "assets/shots/menu-light.webp",    dark: "assets/shots/menu-dark.webp" }
+    };
+
+    let currentMode = "dark";
+    let currentScreen = "files";
+    const previewImg = document.getElementById("previewImg");
+    const previewNote = document.getElementById("previewNote");
+
+    function updatePreview() {
+      const entry = SHOTS[currentScreen];
+      let src = entry[currentMode];
+      let effectiveMode = currentMode;
+
+      if (!src) {
+        src = entry.light;
+        effectiveMode = "light";
+        previewNote.textContent = "Showing Light mode screenshot for Backups.";
+      } else {
+        previewNote.textContent = "";
+      }
+
+      document.querySelectorAll("[data-preview-mode]").forEach((b) => {
+        b.classList.toggle("active", b.dataset.previewMode === effectiveMode);
+      });
+
+      previewImg.classList.add("switching");
+      setTimeout(() => {
+        previewImg.src = src;
+        previewImg.alt = `OrangeFox ${currentScreen} (${effectiveMode} mode)`;
+        previewImg.onload = () => previewImg.classList.remove("switching");
+        if (previewImg.complete) previewImg.classList.remove("switching");
+      }, 120);
+    }
+
+    document.querySelectorAll(".preview-tab").forEach((tab) => {
+      tab.addEventListener("click", () => {
+        document.querySelectorAll(".preview-tab").forEach((t) => {
+          t.classList.remove("active");
+          t.lastElementChild.innerHTML = "&rsaquo;";
+        });
+        tab.classList.add("active");
+        tab.lastElementChild.innerHTML = "&#10003;";
+        currentScreen = tab.dataset.screen;
+        updatePreview();
+      });
+    });
+
+    document.querySelectorAll("[data-preview-mode]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        currentMode = btn.dataset.previewMode;
+        if (currentMode === "dark" && !SHOTS[currentScreen].dark) {
+          currentScreen = "files";
+          document.querySelectorAll(".preview-tab").forEach((t) => {
+            const on = t.dataset.screen === "files";
+            t.classList.toggle("active", on);
+            t.lastElementChild.innerHTML = on ? "&#10003;" : "&rsaquo;";
+          });
+        }
+        updatePreview();
+      });
+    });
+
+    // Subtle scroll reveal
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((e) => {
+        if (e.isIntersecting) {
+          e.target.classList.add("in");
+          io.unobserve(e.target);
+        }
+      });
+    }, { threshold: 0.08 });
+    document.querySelectorAll(".reveal").forEach((el) => io.observe(el));
+  </script>
+</body>
+</html>

@@ -497,7 +497,7 @@
 
     .dl-specs {
       display: grid;
-      grid-template-columns: repeat(2, 1fr);
+      grid-template-columns: 1fr;
       gap: 8px;
     }
 
@@ -508,6 +508,28 @@
       padding: 8px 11px;
     }
     html[data-theme="light"] .spec { background: rgba(255, 255, 255, 0.58); }
+
+    .spec.slot-ap {
+      background: linear-gradient(135deg, rgba(244, 140, 62, 0.22), rgba(255, 176, 114, 0.08));
+      border: 1px solid rgba(244, 140, 62, 0.48);
+    }
+    .spec.slot-ap .spec-val { color: #ffbe8a; }
+
+    .spec.slot-userdata {
+      background: linear-gradient(135deg, rgba(95, 211, 172, 0.2), rgba(124, 230, 194, 0.07));
+      border: 1px solid rgba(95, 211, 172, 0.46);
+    }
+    .spec.slot-userdata .spec-val { color: #8ce5c5; }
+
+    html[data-theme="light"] .spec.slot-ap {
+      background: linear-gradient(135deg, rgba(244, 140, 62, 0.2), rgba(255, 176, 114, 0.08));
+    }
+    html[data-theme="light"] .spec.slot-ap .spec-val { color: #8c3f06; }
+
+    html[data-theme="light"] .spec.slot-userdata {
+      background: linear-gradient(135deg, rgba(46, 170, 130, 0.2), rgba(124, 230, 194, 0.08));
+    }
+    html[data-theme="light"] .spec.slot-userdata .spec-val { color: #0f5c45; }
 
     .spec-label {
       font-size: 0.68rem;
@@ -525,6 +547,39 @@
       text-overflow: ellipsis;
       white-space: nowrap;
     }
+
+    .spec-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .spec-row .spec-val { min-width: 0; }
+
+    .file-size {
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 8px;
+      flex-shrink: 0;
+    }
+
+    .file-size.orange {
+      background: rgba(244, 140, 62, 0.16);
+      color: #ffbe8a;
+      border: 1px solid rgba(244, 140, 62, 0.35);
+    }
+
+    .file-size.green {
+      background: rgba(95, 211, 172, 0.16);
+      color: #8ce5c5;
+      border: 1px solid rgba(95, 211, 172, 0.38);
+    }
+
+    html[data-theme="light"] .file-size.orange { background: #fbe5d2; color: #8c3f06; }
+    html[data-theme="light"] .file-size.green { background: #d6f3e8; color: #0f5c45; }
 
     .hash-box {
       display: flex;
@@ -957,11 +1012,10 @@
         <div class="dl-specs">
           <div class="spec">
             <div class="spec-label">File</div>
-            <div class="spec-val" id="recFile">recovery.tar</div>
-          </div>
-          <div class="spec">
-            <div class="spec-label">Updated</div>
-            <div class="spec-val" id="recDate">Dec 23, 2026</div>
+            <div class="spec-row">
+              <div class="spec-val" id="recFile">recovery.tar</div>
+              <span class="file-size orange">70.4 MB</span>
+            </div>
           </div>
         </div>
 
@@ -996,11 +1050,10 @@
         <div class="dl-specs">
           <div class="spec">
             <div class="spec-label">File</div>
-            <div class="spec-val" id="vbFile">vbmeta.tar</div>
-          </div>
-          <div class="spec">
-            <div class="spec-label">Tool</div>
-            <div class="spec-val">Odin · USERDATA/AP</div>
+            <div class="spec-row">
+              <div class="spec-val" id="vbFile">vbmeta.tar</div>
+              <span class="file-size green">20 KB</span>
+            </div>
           </div>
         </div>
 
@@ -1217,7 +1270,8 @@
     document.getElementById("heroVersion").textContent = CONFIG.version;
     document.getElementById("recTitle").textContent = CONFIG.recovery.title;
     document.getElementById("recFile").textContent = CONFIG.recovery.file;
-    document.getElementById("recDate").textContent = CONFIG.updated;
+    const recDateEl = document.getElementById("recDate");
+    if (recDateEl) recDateEl.textContent = CONFIG.updated;
     document.getElementById("recHash").textContent = CONFIG.recovery.sha256;
     document.getElementById("recDownloadBtn").href = CONFIG.recovery.url;
 
